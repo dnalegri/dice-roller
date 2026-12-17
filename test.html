@@ -6,6 +6,8 @@
 <script src="roller.js"></script>
 <script src="status.js"></script>
 <script>
+/* A saved roll from an earlier run would come back instead of a fresh card. */
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('vtm-check:')===0)localStorage.removeItem(k);});}catch(e){}
 var fails=0,lines=[];
 function ok(cond,name){lines.push((cond?'PASS ':'FAIL ')+name);if(!cond)fails++;}
 function done(){document.getElementById('out').textContent=lines.join('\n');document.title=fails?'FAIL '+fails:'PASS '+lines.length;}
@@ -54,7 +56,12 @@ Math.random=rnd;
 document.getElementById('r3').querySelector('#rollBtn').click();
 setTimeout(function(){var b=document.getElementById('r3').querySelector('#ban');ok(!!b&&b.textContent.indexOf('Hunger frenzy')>=0,'failed Rouse at Hunger 5 shows Hunger frenzy');
  var r3=document.getElementById('r3');ok(r3.querySelector('#cnt').textContent==='0','a failed Rouse shows 0 successes');
- ok(r3.querySelector('.dw').getAttribute('aria-label')==='Die: failure'&&!r3.querySelector('.roll'),'the die settles as a failure and the 3D view is closed');done();},3000);
+ ok(r3.querySelector('.dw').getAttribute('aria-label')==='Die: failure'&&!r3.querySelector('.roll'),'the die settles as a failure and the 3D view is closed');
+ // the chat rebuilds a card when the story is reopened: the finished roll comes back, and cannot be rolled again
+ var r4=document.createElement('div'),sent='';document.body.appendChild(r4);window.sendPrompt=function(t){sent=t;};
+ VTMCheck({type:'rouse',title:'R',scene:'S'},{hunger:5,wpMax:5,wpDamage:0,humanity:7,stains:0},r4);r4.querySelector('#rollBtn').click();
+ ok(r4.querySelector('#ban').textContent===r3.querySelector('#ban').textContent&&r4.querySelectorAll('.dw').length===1&&/already rolled/.test(r4.querySelector('#err').textContent),'a rebuilt card shows its finished roll and refuses another');
+ r4.querySelector('#sendBtn').click();ok(/Dice: 1 \| Result: Hunger frenzy/.test(sent),'a rebuilt card can still send its result');done();},3000);
 </script>
 
 <h3>Music</h3>
