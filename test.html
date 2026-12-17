@@ -40,19 +40,21 @@ ok(r1.querySelectorAll('#meter svg').length===5,'roller draws its own Hunger met
 ok(document.getElementById('s1').querySelectorAll('#meter svg').length===5,'status strip meter untouched');
 ok(r1.querySelector('#chips').textContent.indexOf('<i>knives</i>')>=0,'specialty text is escaped');
 r1.querySelector('#rollBtn').click();
-ok(r1.querySelectorAll('.die.h').length===3,'skill roll uses Hunger dice');
+ok(r1.querySelectorAll('.dw.h').length===3,'skill roll uses Hunger dice');
 
 // frenzy: no Hunger dice
 VTMCheck({type:'frenzy',title:'F',scene:'S',diff:3},S,document.getElementById('r2'));
 var r2=document.getElementById('r2');r2.querySelector('#rollBtn').click();
-ok(r2.querySelectorAll('.die').length>0&&r2.querySelectorAll('.die.h').length===0,'frenzy roll has no Hunger dice');
+ok(r2.querySelectorAll('.dw').length>0&&r2.querySelectorAll('.dw.h').length===0,'frenzy roll has no Hunger dice');
 
 // failed Rouse at Hunger 5 asks for a hunger frenzy test
 var rnd=Math.random;Math.random=function(){return 0;};
 VTMCheck({type:'rouse',title:'R',scene:'S'},{hunger:5,wpMax:5,wpDamage:0,humanity:7,stains:0},document.getElementById('r3'));
 Math.random=rnd;
 document.getElementById('r3').querySelector('#rollBtn').click();
-setTimeout(function(){var b=document.getElementById('r3').querySelector('#ban');ok(!!b&&b.textContent.indexOf('Hunger frenzy')>=0,'failed Rouse at Hunger 5 shows Hunger frenzy');done();},3000);
+setTimeout(function(){var b=document.getElementById('r3').querySelector('#ban');ok(!!b&&b.textContent.indexOf('Hunger frenzy')>=0,'failed Rouse at Hunger 5 shows Hunger frenzy');
+ var r3=document.getElementById('r3');ok(r3.querySelector('#cnt').textContent==='0','a failed Rouse shows 0 successes');
+ ok(r3.querySelector('.dw').getAttribute('aria-label')==='Die: failure'&&!r3.querySelector('.roll'),'the die settles as a failure and the 3D view is closed');done();},3000);
 </script>
 
 <h3>Music</h3>
