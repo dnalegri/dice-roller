@@ -85,8 +85,9 @@ mok(VTMAmbience.names.every(function(n){VTMScene({title:'t',ambience:n},document
 mok(VTMAmbience.play('nope')===false,'an unknown name plays nothing');
 // the dice card, status strip and scene card share v2's colours and fonts, so they cannot drift apart
 VTMScene({title:'Same look',status:{scene:'S',hunger:1,wpMax:5,wpSup:0,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:7,stains:0,dice:true}},document.getElementById('sc'));
-var looks=[document.querySelector('#r1 .v2'),document.querySelector('#s1 .strip'),document.querySelector('#sc .vtm-sc')].map(function(e){var c=getComputedStyle(e);return ['--ink','--dim','--blood'].map(function(k){return c.getPropertyValue(k).trim();}).concat(c.backgroundColor,c.fontFamily).join(' ');});
-mok(looks[0]===looks[1]&&looks[0]===looks[2],'dice card, status strip and scene card share colours and fonts'+(looks[0]===looks[1]&&looks[0]===looks[2]?'':': '+looks.join(' | ')));
+var w3=['VTMEntrance','VTMDaysleep','VTMTitle'].map(function(f){var m=document.createElement('div');m.hidden=true;document.body.appendChild(m);window[f](f==='VTMEntrance'?[{name:'N'}]:{},m);return m.querySelector('.vtm-ent,.vtm-ds,.vtm-title');});
+var looks=[document.querySelector('#r1 .v2'),document.querySelector('#s1 .strip'),document.querySelector('#sc .vtm-sc')].concat(w3).map(function(e){var c=getComputedStyle(e);return ['--ink','--dim','--blood'].map(function(k){return c.getPropertyValue(k).trim();}).concat(c.backgroundColor,c.fontFamily).join(' ');});
+mok(looks.every(function(l){return l===looks[0];}),'all six cards share colours and fonts'+(looks.every(function(l){return l===looks[0];})?'':': '+looks.join(' | ')));
 // old calls: no change, no masq or heat, an unknown trait, and a scene card with only a title
 try{var o=document.createElement('div');VTMStatus({scene:'S',hunger:0,wpMax:3,wpSup:0,wpAgg:0,hpMax:4,hpSup:0,hpAgg:0,humanity:7,stains:0,dice:false,change:{trait:'nope',note:'n'}},o);VTMScene({title:'T'},o);mok(true,'old-style calls still render');}catch(e){mok(false,'old-style calls still render: '+e.message);}
 Promise.all([].concat.apply([],SCENES.map(function(s){return [1,2,3].map(function(i){return fetch('audio/'+s+'-'+i+'.mp3',{method:'HEAD'}).then(function(r){return r.ok;});});})))
