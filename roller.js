@@ -241,7 +241,7 @@ if(plan.after)plan.after(b);if(res.red||res.fx==='splat')setTimeout(splatter,250
 let n=0;const el=$('cnt');if(num===0){S.busy=false;return}const iv=setInterval(()=>{n++;el.textContent=n;if(n>=num){clearInterval(iv);S.busy=false;}},Math.max(50,420/num));},plan.d);}
 $('rollBtn').onclick=()=>{if(S.busy)return;if(S.off){$('err').textContent='Dice mode is off. The Storyteller will resolve this check.';return}if(S.rolled){$('err').textContent='This check is already rolled. Willpower can still reroll up to 3 dice.';return}
 S.rolled=true;$('rollBtn').className='';$('sendBtn').className='main';$('err').textContent='';const d=genDice(CHECK);S.dice=d.map(x=>({v:1,h:x.h,sel:false}));buildDice();throwDice(S.dice,'roll',d.map(x=>x.v));};
-$('wpBtn').onclick=()=>{if(S.busy)return;if(CHECK.type==='rouse'||CHECK.type==='remorse'){$('err').textContent="Willpower can't reroll Rouse or Remorse checks.";return}
+$('wpBtn').onclick=()=>{if(S.busy)return;if(CHECK.type!=='skill'){$('err').textContent="Willpower can't reroll Rouse, Remorse, or Frenzy checks.";return}
 if(S.sent){$('err').textContent='This result is already sent.';return}if(!S.rolled){$('err').textContent='Roll first, then pick dice to reroll.';return}
 if(S.wp){$('err').textContent='Willpower is already spent on this roll.';return}if(WP<1){$('err').textContent='No Willpower left to spend.';return}
 const sel=S.dice.filter(x=>x.sel);if(!sel.length){$('err').textContent='Click up to 3 regular dice to reroll first.';return}
