@@ -234,6 +234,7 @@ function reveal(){const c=CHECK;const ev=evalDice(c,S.dice);const res=build(c,ev
 if(c.type==='skill'||c.type==='frenzy'){const tens=S.dice.filter(x=>x.v===10);if(tens.length>=2)tens.forEach(x=>x.d.classList.add('ten'));}
 if(res.title==='Critical win'||res.title==='Messy critical')shakeT();
 const plan=runFx(c,res);
+/* beast.js waits for this */if(c.done)setTimeout(()=>c.done(ev.res),plan.d+1100);
 setTimeout(()=>{verdictSound(res);const num=count();$('num').classList.add('on');$('cnt').textContent='0';
 $('banner').innerHTML=verdict();
 const b=$('ban');const A={pop:'pop .45s cubic-bezier(.2,1.6,.4,1) both',slam:'bslam .4s cubic-bezier(.3,1.4,.5,1) both',slamT:'bslam .45s ease-out both, tremble .5s linear .45s 2',unveil:'unveil 1.8s ease-out both',beat:'pop .45s cubic-bezier(.2,1.6,.4,1) both, beat 1.4s ease-in-out .5s'};b.style.animation=A[plan.m];

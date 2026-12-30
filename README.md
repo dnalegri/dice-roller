@@ -7,6 +7,8 @@ https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/status.js defines VTMStatu
 
 https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/scenes.js defines VTMScene, VTMEntrance, VTMDoc, VTMTitle, VTMMail and VTMDaysleep
 
+https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/beast.js defines VTMBeast(DATA, STATE, mount): a scene whose own words turn into the Beast's, with the frenzy test built in. It loads roller.js itself, from the same version
+
 https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/ambience.js defines VTMAmbience (scenes.js loads it on demand)
 
 Each function renders into `mount`, or the element with id vtm.
