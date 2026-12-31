@@ -1,7 +1,6 @@
 /* VTM chronicle presentation widgets.
    VTMDoc(doc, mount)          in-world documents: text, letter, memo, dossier, news, summons
    VTMMail(mail, mount)        desktop email client: inbox, reading pane, reply and compose
-   VTMDaysleep(day, mount)     end-of-session dream cards for spending experience
    Every function renders into `mount`, or the element with id "vtm". All text is escaped. */
 (function(){
 var FONTS="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Playfair+Display:wght@700;900&family=Mrs+Saint+Delafield&family=La+Belle+Aurore&family=Petit+Formal+Script&family=Homemade+Apple&family=Poiret+One&family=Castoro+Titling&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap";
@@ -11,30 +10,7 @@ var CSS=[
 "@keyframes vtm-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
 ".vtm-wrap{padding:1rem 0}",
 ".vtm-sc,.vtm-ent,.vtm-ds,.vtm-title{--ink:#ebe5da;--dim:#b3a796;--faint:#8f8476;--rule:#4a4340;--bg:#0b090a;--blood:#c9202a;--glow:#c4161c;--verdict:#ef5a5a;--pip:#f2ede4;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.45 'Alegreya',Georgia,serif}",
-".vtm-ds{position:relative;padding:20px 16px 12px}",
-".vtm-ds .sky{position:relative;height:54px;margin:0 auto;width:min(260px,70%);overflow:hidden}",
-".vtm-ds .sun{position:absolute;left:50%;bottom:-40px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:1.5px solid var(--verdict);animation:vtm-sun 3s cubic-bezier(.3,.6,.3,1) .3s forwards}",
-".vtm-ds .hz{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule)}",
 "@keyframes vtm-sun{to{bottom:-14px}}",
-".vtm-ds .hd{text-align:center;border-bottom:1px solid var(--rule);padding:14px 0 12px}",
-".vtm-ds .ti{font-family:'Castoro Titling','Cinzel',serif;font-weight:400;font-size:clamp(22px,7vw,30px);letter-spacing:.06em;line-height:1.2;text-wrap:balance}",
-".vtm-ds .eb{color:var(--dim);font-size:16px;margin-top:6px}",
-".vtm-ds .ln{text-align:center;font-style:italic;font-size:18px;max-width:30em;margin:14px auto 0}",
-".vtm-ds .xp{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;justify-content:center;margin:14px 0 6px}",
-".vtm-ds .xp .n{font-family:'Castoro Titling','Cinzel',serif;font-size:26px;color:var(--ink)}.vtm-ds .xp .l{color:var(--dim);font-size:16px}",
-".vtm-ds .why{width:100%;text-align:center;color:var(--faint);font-size:15px}",
-".vtm-ds .grid,.vtm-ds .alt{border-top:1px solid var(--rule);margin-top:10px}",
-".vtm-ds .dr{all:unset;box-sizing:border-box;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 10px;border-bottom:1px solid var(--rule)!important;cursor:pointer;background:none!important}",
-".vtm-ds .dr:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}",
-".vtm-ds .dr.sel{outline:1.5px solid var(--verdict);outline-offset:-1px}.vtm-ds .dr.sel .dt{color:var(--verdict)}",
-".vtm-ds .dr.far .dt,.vtm-ds .dr.far .dx{color:var(--faint)}",
-".vtm-ds .dr .dt{font-family:'Castoro Titling','Cinzel',serif;font-size:18px;letter-spacing:.04em;line-height:1.3;color:var(--ink)}",
-".vtm-ds .dr .dx{color:var(--dim);font-size:16px}",
-".vtm-ds .dr .rw{color:var(--ink);font-size:16px}",
-".vtm-ds .nt{color:var(--faint);font-size:15px}",
-".vtm-ds .go{margin-top:16px;text-align:center}",
-".vtm-ds .send{height:auto!important;min-height:44px;padding:0 10px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--ink)!important;font:500 17px 'Alegreya',Georgia,serif!important;cursor:pointer;background:#8f1519!important;min-height:50px;font-size:19px!important;width:100%}",
-".vtm-ds .er{display:block;min-height:24px;margin-top:6px;color:#f09595;font-size:16px}",
 ".vtm-lock{max-width:340px;margin:0 auto;background:#0b0b0d;border-radius:28px;padding:18px 12px 16px;border:1px solid #2a2a2c;position:relative;overflow:hidden;font-family:var(--font-sans,sans-serif);color:#f2f2f4}",
 ".vtm-lock .wp{position:absolute;left:50%;top:38px;width:220px;height:260px;margin-left:-110px;color:#8e1b1b;opacity:.16;pointer-events:none}",
 ".vtm-lock .top{position:relative;display:flex;justify-content:center;color:#a8a8ad;font-size:12px;gap:6px;align-items:center}",
@@ -244,27 +220,6 @@ function news(d){
 function summons(d){
  return '<div class="vtm-paper"><div class="vtm-sum"><div class="hd">'+esc(d.heading||'By order of the Prince')+'</div><div class="bd">'+paras(d.body)+'</div>'+(d.sign?'<div class="sg">'+esc(d.sign)+'</div>':'')+'</div></div>';
 }
-window.VTMDaysleep=function(d,mount){
- setup();mount=mountOf(mount);d=d||{};var bank=+d.bank||0,dreams=d.dreams||[],sel=-1,sent=false;
- var eb=[d.session,'Daysleep'].filter(Boolean).join(' · ');
- var html=sr('Daysleep: choose a dream to spend experience')+'<div class="vtm-wrap"><div class="vtm-ds"><div class="sky" aria-hidden="true"><div class="sun"></div><div class="hz"></div></div><div class="hd"><div class="ti">'+esc(d.title||'The sun rises')+'</div><div class="eb">'+esc(eb)+'</div></div>'+(d.line?'<p class="ln">'+esc(d.line)+'</p>':'');
- html+='<div class="xp">'+(d.earned!=null?'<span><span class="n">+'+esc(d.earned)+'</span> <span class="l">XP tonight</span></span>':'')+'<span><span class="n">'+esc(bank)+'</span> <span class="l">XP to spend</span></span>'+((d.reasons||[]).length?'<div class="why">'+d.reasons.map(esc).join(' · ')+'</div>':'')+'</div>';
- html+='<div class="grid">'+dreams.map(function(x,i){var c=+x.cost||0,far=c>bank;
-  return '<button type="button" class="dr'+(far?' far':'')+'" data-i="'+i+'" aria-pressed="false"><span class="dt">'+esc(x.title)+'</span>'+(x.text?'<span class="dx">'+esc(x.text)+'</span>':'')+'<span class="rw">'+esc(x.reward)+' \u00b7 '+c+' XP</span>'+(far?'<span class="nt">'+bank+' of '+c+' XP. Choosing it saves toward it.</span>':'')+'</button>';}).join('')+'</div>';
- html+='<div class="alt"><button type="button" class="dr" data-i="bank"><span class="dt">Dreamless sleep</span><span class="dx">Bank the experience for another day.</span></button><button type="button" class="dr" data-i="other"><span class="dt">Something else</span><span class="dx">Spend it another way. The Storyteller lists what it can buy.</span></button></div>';
- html+='<div class="go"><button type="button" class="send">Choose this dream</button><span class="er" role="status"></span></div></div></div>';
- mount.innerHTML=html;
- var cards=[].slice.call(mount.querySelectorAll('.dr')),er=mount.querySelector('.er'),btn=mount.querySelector('.send');
- cards.forEach(function(b){b.addEventListener('click',function(){if(sent)return;sel=b.getAttribute('data-i');cards.forEach(function(c){c.classList.toggle('sel',c===b);c.setAttribute('aria-pressed',String(c===b));});er.textContent='';});});
- btn.addEventListener('click',function(){
-  if(sent){er.textContent='Already sent to the Storyteller.';return;}
-  if(sel===-1){er.textContent='Pick a dream first.';return;}
-  var msg;if(sel==='bank')msg='[Daysleep] Anika sleeps without dreams. Bank the experience ('+bank+' XP).';
-  else if(sel==='other')msg='[Daysleep] I want to spend the experience another way. I have '+bank+' XP.';
-  else{var x=dreams[+sel],c=+x.cost||0;msg=c>bank?'[Daysleep] Anika dreams of '+x.title+'. Save toward '+x.reward+' ('+c+' XP) and bank the experience ('+bank+' XP).':'[Daysleep] Anika dreams of '+x.title+'. Spend '+c+' XP on '+x.reward+'.';}
-  sent=true;btn.textContent='Sent to the Storyteller';cards.forEach(function(c){if(!c.classList.contains('sel'))c.style.opacity='.45';c.style.cursor='default';});
-  if(typeof sendPrompt==='function')sendPrompt(msg);});
-};
 
 var LICON={text:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.5 6L4.6 21l4.3-2.4c1 .3 2 .4 3.1.4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>',
  missed:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="m15 3 6 6M21 3l-6 6"/></svg>',

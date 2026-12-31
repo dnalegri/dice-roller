@@ -3,60 +3,60 @@ Values for `look` in VTMScene and VTMTitle. Pick the closest, by mood as much as
 
 | look | Shows | Moves |
 | --- | --- | --- |
-| mansion | Grand candlelit hall, staircase, gold light | flickering light |
-| bar | Dim old bar | smoke |
-| club | Nightclub, dancers, haze | smoke |
-| clubdoor | Club entrance in the rain | rain |
-| city | Tower blocks under a full moon | slow clouds |
-| skyline | City skyline under cloud | slow clouds |
-| avenue | Long city avenue | dust |
+| mansion | Grand candlelit hall, red sofas, gold light | flickering light |
+| bar | Dim amber bar, red lamps on the tables | smoke |
+| club | Crowded dance floor, spotlights, haze | smoke |
+| clubdoor | Tall lit window over a red-lit entrance, wet street | rain |
+| city | Tower blocks under a full moon, red car lights | slow clouds |
+| skyline | City skyline, pale light on the horizon | slow clouds |
+| avenue | City avenue at night, seen from above | dust |
 | boulevard | From above: one long bright road through a dark city. The closest thing to the Strip from the air | slow clouds |
 | crowd | Crowd in a neon street. The closest thing to the Strip on foot | neon flicker |
 | neon_city | Towers and red neon in the rain | rain |
-| penthouse | High room with a view | dust |
-| balcony | High balcony in the rain | rain |
-| apartment | Lived-in apartment | dust |
-| lounge | Low-lit private lounge | smoke |
-| meeting | People around a table | smoke |
-| arrival | Someone arriving at a lit entrance | neon flicker |
-| crossing | Street crossing in the rain | rain |
-| alley | Back alley, rain | rain |
+| penthouse | High-rise room at night: a couple against the glass, guests on the sofas | dust |
+| balcony | Two people talking on a high-rise balcony | rain |
+| apartment | Dark, expensive apartment, glowing aquarium | dust |
+| lounge | Blue-lit lounge high over the city, a crowd at the windows | smoke |
+| meeting | Bald man in a suit on the phone, a dark apartment, people behind him | smoke |
+| arrival | Red carpet: a woman stepping out of a car, photographers, a crowd | neon flicker |
+| crossing | A couple among the crowd at a rainy crossing | rain |
+| alley | Wide back alley at night, red light in a doorway, a woman walking in | rain |
 | ink_alley | Alley, black and white, a man alone | smoke |
-| storefront | Small shopfront at night | neon flicker |
-| barfront | Neon bar front | neon flicker |
+| storefront | Row of small shops, a green neon cross | neon flicker |
+| barfront | Neon bar front, motorcycles outside | neon flicker |
 | taverna | Bar front covered in stickers and neon | neon flicker |
 | liquor | Liquor store front | neon flicker |
-| police | Police station | neon flicker |
+| police | Police station waiting room, green light | neon flicker |
 | squadcar | Squad car, lights going | police lights |
-| garage | Parking garage | dust |
+| garage | Bare auto shop after hours, black and white | dust |
 | workshop | Car workshop, sparks, blood on the wall | flickering light |
-| warehouse | Empty warehouse | dust |
+| warehouse | Flooded industrial works, pipes and vats, cold blue light | dust |
 | factory | Factory with lit windows and graffiti, rain | rain |
-| rooftop | Rooftop | smoke |
+| rooftop | Graffiti-covered rooftop, city behind | smoke |
 | ritual | Ring of candles on a roof under a bridge | flickering light |
-| metro | Metro platform | dust |
-| ink_metro | Metro, black and white | still |
-| tunnel | Tunnel | dust |
-| sewer | Sewer | dust |
+| metro | Empty metro platform, rust-red light | dust |
+| ink_metro | Derailed train in a tunnel. Stark black and white | still |
+| tunnel | Old brick tunnel | dust |
+| sewer | Sewer chamber, roots and filth | dust |
 | basement | Flooded vaulted basement | dust |
 | pit | Looking up out of a pit | dust |
 | cave | Cave with a waterfall | dust |
-| mine | Mine | dust |
-| chapel | Candlelit chapel | flickering light |
-| estate | House in its grounds | slow clouds |
-| station | Grand train station | dust |
-| lobby | Abandoned grand lobby | dust |
-| theatre | Old theatre | dust |
-| hallway | Hallway | dust |
-| ink_hall | Hallway, black and white | still |
-| study | Study | dust |
-| office | Office, rain on the windows | rain |
-| park | Park at night | smoke |
+| mine | Timbered mine shaft | dust |
+| chapel | Ruined chapel, pale light, statues | flickering light |
+| estate | Grand stone manor lit up at night | slow clouds |
+| station | Dim vaulted hall with a clock over a ticket booth | dust |
+| lobby | Ruined grand lobby, stairs, dumped market stalls | dust |
+| operating_theatre | Old operating theatre, one table, rows of empty seats | dust |
+| hallway | Rotting hallway, a mattress against the wall | dust |
+| ink_court | Robed figures judging from above, a crowd below. Stark black and white | still |
+| records | Wrecked records room, stacks of paper everywhere | dust |
+| precinct | Police station from outside: stone front, barred windows, blue lamp | rain |
+| park | Foggy park at night, bare trees, black and white | smoke |
 | playground | Abandoned playground, crows | smoke |
-| fair | Fairground | neon flicker |
-| courtyard | Courtyard | smoke |
-| patio | Candlelit patio | flickering light |
-| road | Empty road | slow clouds |
+| fair | Tunnel of Love ride, red light, one person waiting | neon flicker |
+| courtyard | Fountain and a parked car in front of a big house, black and white | smoke |
+| patio | Restaurant terrace with string lights | flickering light |
+| road | Deserted street corner, black and white | slow clouds |
 | side_street | Empty side street, rain | rain |
 | corner | Closed-up corner building, rain | rain |
 | intersection | Traffic light on an empty road, rain | rain |
@@ -69,7 +69,7 @@ Values for `look` in VTMScene and VTMTitle. Pick the closest, by mood as much as
 | derelict | Collapsed timber building, cold light | dust |
 | overlook | A spire over the city at dusk | slow clouds |
 | railway | Elevated railway, warm lights | smoke |
-| pier | Pier | slow clouds |
+| pier | Under a pier, a woman alone among the posts | slow clouds |
 | harbor | Container port | rain |
 | waterfront | City lights on water | smoke |
 | seawall | Sea wall with street lamps | rain |

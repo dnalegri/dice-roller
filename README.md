@@ -5,10 +5,10 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 | File | Functions |
 | --- | --- |
-| cards.js | `VTMTitle(menu)`, `VTMScene(scene)`, `VTMStatus(status)`, `VTMEntrance(people)`, `VTMCards({you, cast, create})` |
+| cards.js | `VTMTitle(menu)`, `VTMScene(scene)`, `VTMStatus(status)`, `VTMEntrance(people)`, `VTMCards({you, cast, create})`, `VTMDaysleep(day)` |
 | roller.js | `VTMCheck(CHECK, STATE)`: 3D dice with three.js, or drawn on a plain canvas if that can't load |
 | beast.js | `VTMBeast(DATA, STATE)`: a scene whose words turn into the Beast's, with the frenzy test. Loads roller.js itself |
-| scenes.js | `VTMDoc(doc)`, `VTMMail(mail)`, `VTMDaysleep(day)` |
+| scenes.js | `VTMDoc(doc)`, `VTMMail(mail)` |
 
 `cards-test.html` shows every card with sample data (`#scene/bar`, `#title`, `#small`, `#full`, `#hurt`, `#entrance`, `#cards`, `#create`) and is the easiest place to see the fields.
 
@@ -19,5 +19,7 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 **Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone. At Hunger 5 the blood spills across the card.
 
 **Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: woman_waves (what she looks like).`; keep the first word for `pic`; picking a clan sends `[Clan] Name: Lasombra.`
+
+**Daysleep.** Each dream can have its own `look`. It stays black and white until it's picked. Sending closes her eyes.
 
 Tests: serve the folder and open test.html.
