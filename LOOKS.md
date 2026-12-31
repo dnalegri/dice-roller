@@ -74,11 +74,11 @@ Values for `look` in VTMScene and VTMTitle. Pick the closest, by mood as much as
 | waterfront | City lights on water | smoke |
 | seawall | Sea wall with street lamps | rain |
 | creek | Overgrown creek at the edge of the city | smoke |
-| vegas_strip | The Strip in the rain: fogged towers, a lit marquee, a street lamp, umbrellas, red traffic lights | lights glowing, rain |
-| vegas_fremont | Fremont Street at night: neon hotel, slots and bar signs, a crowd, wet pavement | lights glowing |
+| vegas_strip | The Strip in the rain: towers lost in fog, a lit marquee, a street lamp, people with umbrellas, red traffic lights | lights glowing, rain |
+| vegas_fremont | Fremont Street at night: neon hotel, bar and loose slots signs, a gold marquee, cars, wet road | lights glowing |
 | vegas_bulbs | Marquee bulbs up close, gold on black | lights glowing |
-| vegas_floor | Casino floor: rows of lit slot machines, red carpet, chandelier | lights glowing |
+| vegas_floor | Casino floor: rows of lit slot machines and empty stools, red carpet, chandeliers | lights glowing |
 | vegas_fountains | Fountains arcing over a dark lake, a gold tower and a grand hotel behind | lights glowing |
 | vegas_motel | A two-storey motel in the rain under a teal neon sign, vacancy lit | lights glowing, rain |
-| vegas_underpass | An empty underpass, cold lights, one figure by the wall, a car leaving | lights glowing |
-| vegas_desert | Desert road toward the city lights, Joshua trees, a beam in the sky | lights glowing, dust |
+| vegas_underpass | A curving road tunnel, brick washed by lamps, wet road, one figure on the walkway | lights glowing |
+| vegas_desert | Desert highway toward the city lights, Joshua trees, a beam in the sky | lights glowing, dust |

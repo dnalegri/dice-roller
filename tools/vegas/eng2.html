@@ -1,4 +1,4 @@
-<meta charset=utf-8><style>@font-face{font-family:B;src:url(../node_modules/@fontsource/bungee/files/bungee-latin-400-normal.woff2)}@font-face{font-family:P;src:url(../node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2)}</style>
+<meta charset=utf-8><style>@font-face{font-family:B;src:url(../../node_modules/@fontsource/bungee/files/bungee-latin-400-normal.woff2)}@font-face{font-family:P;src:url(../../node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2)}</style>
 <canvas id=a width=1200 height=800></canvas><canvas id=b width=1200 height=800></canvas>
 <script>
 const W=1200,H=800,A=a.getContext('2d'),B=b.getContext('2d');let OUT=[];
@@ -66,7 +66,7 @@ SC.fountains=()=>{const Q=rng(8);A.fillStyle=grad(A,0,0,0,560,[[0,'#070810'],[.6
  let y=yb;while(y>yt+44){const st=Math.max(9,hw(y)*.46),y2=y-st;if(!(y>yb-100))for(const[s0,s1]of[[-1,1],[1,-1]])ln(B,[[cx+s0*hw(y),y],[cx+s1*hw(y2),y2]],'#b98436',1.4,.45);else for(const s of[-1,1]){ln(B,[[cx+s*hw(y),y],[cx+s*hw(y2)*.52,y2]],'#b98436',1.4,.5);ln(B,[[cx+s*hw(y)*.52,y],[cx+s*hw(y2),y2]],'#b98436',1.4,.5)}y=y2}
  for(let i=0;i<520;i++){const yy=yb-Math.pow(Q(),1.15)*(yb-yt-40),u=(Q()-.5)*2;if(yy>yb-92&&Math.abs(u)<.45)continue;dot(cx+u*hw(yy)*.97,yy,1.1+Q()*1.1,'#ffe39a',.35+.6*Q())}
  for(const[yy,h,e]of[[430,15,12],[292,13,9]]){R(cx-hw(yy)-e,yy-h,2*hw(yy)+2*e,h,'#241c12');ln(B,[[cx-hw(yy)-e,yy-h],[cx+hw(yy)+e,yy-h]],'#ffdc8a',3,1)}
- S([[cx-17,yt+58],[cx-20,yt+36],[cx-10,yt+18],[cx+10,yt+18],[cx+20,yt+36],[cx+17,yt+58]],'#3a3016');GR(cx-18,yt+34,36,24,'#ffe27a',1);halo(cx,yt+44,120,'#a58a3a',.75);L([[cx,yt+18],[cx,6]],'#2a2418',4);dot(cx,8,3,'#ff5a4a',1);
+ S([[cx-17,yt+58],[cx-20,yt+36],[cx-10,yt+18],[cx+10,yt+18],[cx+20,yt+36],[cx+17,yt+58]],'#3a3016');GR(cx-18,yt+34,36,24,'#ffe27a',1);halo(cx,yt+44,70,'#a58a3a',.4);L([[cx,yt+18],[cx,6]],'#2a2418',4);dot(cx,8,3,'#ff5a4a',1);
  layer(.1,[.1,.08,.1],.5);
  // the low street front
  for(let x=0;x<W;x+=44){const h=34+Q()*40;R(x,566-h,46,h+4,'#120f14');for(let k=0;k<9;k++)if(Q()>.35)GR(x+3+Q()*36,566-h+6+Q()*(h-10),6,7,['#ff9a3c','#ffc874','#ff7430'][Q()*3|0],.6)}for(let i=0;i<22;i++){const x=Q()*W,r=14+Q()*16;A.fillStyle='#0a100c';A.beginPath();A.arc(x,556,r,0,7);A.fill()}for(let i=0;i<26;i++){dot(Q()*W,540+Q()*20,3,'#ffd9a0',.9)}

@@ -38,9 +38,9 @@ HZ={'fremont':375,'fountains':352}
 if __name__=='__main__':
     names=sys.argv[1].split(',');N=int(sys.argv[2]) if len(sys.argv)>2 else 1
     with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///PATH/TO/tools/vegas.html');g.evaluate("Promise.all(['B','L','P'].map(f=>document.fonts.load('40px '+f)))")
+        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file:///PATH/TO/tools/vegas/eng.html');g.evaluate("Promise.all(['B','L','P'].map(f=>document.fonts.load('40px '+f)))")
         for n in names:
-            F=[finish(g.evaluate('([n,t])=>go(n,t)',[n,i/N]),HZ.get(n),n) for i in range(N)];F=[f.resize((780,520),Image.LANCZOS) for f in F];F[0].save(f'./{n}.png')
+            F=[finish(g.evaluate('([n,t])=>go(n,t)',[n,i/N]),HZ.get(n),n) for i in range(N)];F=[f.resize((780,520),Image.LANCZOS) for f in F];F[0].save(f'/PATH/TO/tools/vegas/{n}.png')
             if N>1:
-                F[0].save(f'./{n}.webp',save_all=True,append_images=F[1:],duration={'desert':190,'casino':150,'underpass':75}.get(n,110),loop=0,quality=80,method=6)
-                import os;print(n,os.path.getsize(f'./{n}.webp')//1000,'KB')
+                F[0].save(f'/PATH/TO/tools/vegas/{n}.webp',save_all=True,append_images=F[1:],duration={'desert':190,'casino':150,'underpass':75}.get(n,110),loop=0,quality=80,method=6)
+                import os;print(n,os.path.getsize(f'/PATH/TO/tools/vegas/{n}.webp')//1000,'KB')

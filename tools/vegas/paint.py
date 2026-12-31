@@ -1,7 +1,7 @@
 import sys,io,base64,os,json,numpy as np,cv2
 from PIL import Image
 from playwright.sync_api import sync_playwright
-W,H=1200,800;O='/PATH/TO/tools/'
+W,H=1200,800;O='/PATH/TO/tools/vegas/'
 def rgba(u): return np.asarray(Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA'),np.float32)/255
 bl=lambda a,s:cv2.GaussianBlur(a,(0,0),s)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
@@ -66,5 +66,5 @@ def make(n,ls,seed):
     full=1-(1-S)*(1-lay[0]*.75)*(1-lay[1]*.75);Image.fromarray(np.uint8(full.clip(0,1)*255)).save(O+n+'_f.png')
 if __name__=='__main__':
     with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file://'+O+'vegas_paintings.html');g.evaluate("Promise.all(['B','P'].map(f=>document.fonts.load('40px '+f)))")
+        b=p.chromium.launch();g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('file://'+O+'eng2.html');g.evaluate("Promise.all(['B','P'].map(f=>document.fonts.load('40px '+f)))")
         for i,n in enumerate(sys.argv[1].split(',')): make(n,g.evaluate('n=>go(n)',n),sum(map(ord,n)));print(n,[os.path.getsize(O+n+x)//1000 for x in('_s.webp','_a.webp','_b.webp')])
