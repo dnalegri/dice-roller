@@ -14,7 +14,7 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 **Pictures.** `look` on a scene or title names a painting in `art/scenes`; LOOKS.md lists all of them. `clan` gives a character that clan's symbol; `clan` also takes `camarilla`, `anarch`, `sabbat` or `inquisition`, for someone whose faction is known but not the clan. `pic` names a portrait in `art/faces` instead. `VTMArt` lists every name.
 
-**Entrances.** `tone` is how the player's character sees them right now: `ally` (whole gold ring), `threat` (red ring with thorns), `unknown` (broken gray ring), or left out (plain ring). It is never a hint about the truth. Someone with no name and no clan is `unknown` by itself. Works on `cast` too.
+**Entrances.** `tone` is how the player's character sees them right now: `ally` (the court's seal and corners), `threat` (standing in blood), `unknown` (half in the dark), or left out (a thin plain ring). It is never a hint about the truth. Someone with no name and no clan is `unknown` by itself.
 
 **Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone.
 
