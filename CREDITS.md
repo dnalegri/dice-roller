@@ -7,5 +7,6 @@ This is not official World of Darkness material. It is a free, non-commercial fa
 - **Dice symbols**: World of Darkness Community Assets, Paradox Interactive, traced to vectors.
 - **Vector symbols**: WoD5e Dark Pack Logo and Icon Collection, gathered by nerdbert.
 - **Thin-blood, Caitiff and Hecata bloodline symbols**: WoD Logos and Symbols, Paradox Interactive.
+- **Ally border and blood ring**: drawn for this project, after the style of the rulebook corner in that collection.
 - **Fonts**: Castoro Titling and Alegreya, SIL Open Font License, from Google Fonts.
 - **3D**: three.js, MIT License.
