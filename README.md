@@ -12,7 +12,7 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 `cards-test.html` shows every card with sample data (`#scene/bar`, `#title`, `#small`, `#full`, `#hurt`, `#entrance`, `#cards`, `#create`) and is the easiest place to see the fields.
 
-**Pictures.** `look` on a scene or title names a painting in `art/scenes`; LOOKS.md lists all of them. The `vegas_` ones are moving pictures, with a `_still` for anyone who asks for less motion. `clan` gives a character that clan's symbol; `clan` also takes `camarilla`, `anarch`, `sabbat` or `inquisition`, for someone whose faction is known but not the clan. `pic` names a portrait in `art/faces` instead. `VTMArt` lists every name.
+**Pictures.** `look` on a scene or title names a painting in `art/scenes`; LOOKS.md lists all of them. The `vegas_` ones are a still painting with two layers of light (`_a`, `_b`) that glow over it. `clan` gives a character that clan's symbol; `clan` also takes `camarilla`, `anarch`, `sabbat` or `inquisition`, for someone whose faction is known but not the clan. `pic` names a portrait in `art/faces` instead. `VTMArt` lists every name.
 
 **Entrances.** `tone` is how the player's character sees them right now: `ally` (the court's seal and corners), `threat` (a ring of blood that drips), `unknown` (half in the dark), or left out (a thin plain ring). It is never a hint about the truth. Someone with no name and no clan is `unknown` by itself.
 
