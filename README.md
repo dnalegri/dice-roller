@@ -20,6 +20,6 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 **Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: woman_waves (what she looks like).`; keep the first word for `pic`; picking a clan sends `[Clan] Name: Lasombra.`
 
-**Daysleep.** Each dream can have its own `look`. It stays black and white until it's picked. Sending closes her eyes.
+**Daysleep.** Each dream can have its own `look`. It stays black and white until it's picked. Sending lets the dawn fade into it.
 
 Tests: serve the folder and open test.html.
