@@ -48,7 +48,7 @@ def finish(n,S0,FA,FB,seed,gk=1,paint=.72):
     """S0 resting picture, FA and FB the picture with one light group up; all display space 0..1"""
     P=strokes(S0,seed);S=P*paint+S0*(1-paint);sh=S+(S-bl(S,2.2))*.55;l=sh.mean(-1,keepdims=True);G=grit(seed+1)[...,None];S=sh*(1+G*.085*gk*np.clip(1.15-l,0,1))+G*.0055*gk*np.clip(l*9,0,1)*np.array([.95,1,1.04],np.float32);S=np.clip(S,0,1);la,lb=(np.clip(scr(S0,np.maximum(F,S0))-.012,0,1) for F in(FA,FB))
     save(S,n+'_s.webp',1200,86);save(la,n+'_a.webp',720,74);save(lb,n+'_b.webp',720,74);f=1-(1-S)*(1-la*.75)*(1-lb*.75);Image.fromarray(np.uint8(f.clip(0,1)*255)).save(f'{D}fin/{n}_f.png');print(n,[os.path.getsize(f'{D}fin/{n}{x}.webp')//1000 for x in('_s','_a','_b')])
-def three(n,ex=1,fog=0,fc=(.5,.6,.7),fd=60,bk=1,cool=1,sat=.86,gam=1.18,cloud=0,rest=.45,seed=None,gk=1,warp=None):
+def three(n,ex=1,fog=0,fc=(.5,.6,.7),fd=60,bk=1,cool=1,sat=.86,gam=1.18,cloud=0,rest=.45,seed=None,gk=1,hi=1.25):
     P,z=load(n);sd=seed or sum(map(ord,n));z=np.where(z>4000,4000,z);sky=(z>=3999)[...,None].astype(np.float32);mist=(1-np.exp(-z/fd))*fog
     mist=np.clip(mist*(.55+.9*fbm(sd+5,420,110,5)),0,.96)[...,None]
     def mix(d,a,b):
@@ -57,5 +57,5 @@ def three(n,ex=1,fog=0,fc=(.5,.6,.7),fd=60,bk=1,cool=1,sat=.86,gam=1.18,cloud=0,
         c=fbm(sd+8,520,130,6);cl=np.clip((c-.3)*1.6,0,1)[...,None]
         P[0]=P[0]*(1-sky)+P[0]*sky*(1-cloud*.75+cloud*1.5*cl)
     R=[]
-    for d,a,b in((1,rest,rest),(1,1.25,.3),(1,.3,1.25)): L=mix(d,a,b);R.append(grade(tone((L+bloom(L,bk))*VIG,ex),cool,sat,gam))
+    for d,a,b in((1,rest,rest),(1,hi,rest*.66),(1,rest*.66,hi)): L=mix(d,a,b);R.append(grade(tone((L+bloom(L,bk))*VIG,ex),cool,sat,gam))
     finish(n,*R,sd,gk)

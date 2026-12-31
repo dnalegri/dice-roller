@@ -61,12 +61,12 @@ class MB:
 def _ico():
     t=(1+5**.5)/2;v=[V(q).normalized() for q in((-1,t,0),(1,t,0),(-1,-t,0),(1,-t,0),(0,-1,t),(0,1,t),(0,-1,-t),(0,1,-t),(t,0,-1),(t,0,1),(-t,0,-1),(-t,0,1))];return [tuple(q) for q in v],[(0,11,5),(0,5,1),(0,1,7),(0,7,10),(0,10,11),(1,5,9),(5,11,4),(11,10,2),(10,7,6),(7,1,8),(3,9,4),(3,4,2),(3,2,6),(3,6,8),(3,8,9),(4,9,5),(2,4,11),(6,2,10),(8,6,7),(9,8,1)]
 ICO=_ico()
-def bulbs(pts,r,col,k,name,split=True):
+def bulbs(pts,r,col,k,name,split=True,run=3):
     """bulbs traded between light groups A and B, in runs, so they chase"""
     for gi,g in enumerate('AB' if split else 'D'):
         m=MB()
         for i,p in enumerate(pts):
-            if not split or (i%2)==gi: m.ball(p,r)
+            if not split or (i//run%2)==gi: m.ball(p,r)
         if m.v: m.obj(emis(f'{name}_{g}',col,k,g,False),name)
 def along(p,step):
     o=[];p=[V(q) for q in p];d=0

@@ -20,7 +20,7 @@ y0,y1=9,46;m=MB();m.box(5.7,y0,4.1,9,y1,5.3);m.obj(white);m=MB()
 for i in range(int((y1-y0)/.28)):y=y0+i*.28;m.box(5.62,y,4.25,5.7,y+.1,5.15)
 m.obj(white);m=MB();m.quad((5.75,y0,4.08),(9,y0,4.08),(9,y1,4.08),(5.75,y1,4.08));m.obj(redp)
 for z in(4.12,5.28):m=MB();m.tube([(5.58,y0,z),(5.58,y1,z)],.035,8);m.tube([(5.6,y0-.02,z),(9,y0-.02,z)],.035,8);m.obj(emis('rtube',(1,.05,.025),9,'D',False))
-bulbs([(5.56,y,z) for y in np.arange(y0,y1,.3) for z in(4.45,4.95)]+[(x,y0-.05,z) for x in np.arange(5.75,9,.3) for z in(4.45,4.95)],.055,(1,.74,.36),26,'can');bulbs([(x,y,4.04) for y in np.arange(y0+.2,y1,.55) for x in np.arange(6,9,.5)],.05,(1,.82,.5),20,'und')
+bulbs([(5.56,y,z) for y in np.arange(y0,y1,.3) for z in(4.45,4.95)]+[(x,y0-.05,z) for x in np.arange(5.75,9,.3) for z in(4.45,4.95)],.055,(1,.74,.36),26,'can',run=6);bulbs([(x,y,4.04) for y in np.arange(y0+.2,y1,.55) for x in np.arange(6,9,.5)],.05,(1,.82,.5),20,'und',run=14)
 for i,y in enumerate(np.arange(11,46,4)):lamp('AREA',(7.3,y,3.95),(1,.7,.36),80,'DAB'[i%3],2.4,(7.3,y,0));lamp('AREA',(5.3,y,4.7),(1,.55,.25),30,'AB'[i%2],2,(2,y,2))
 sh=MB();pl=MB()
 for i in range(12):
@@ -57,9 +57,9 @@ for i in range(9):
     for c in range(9):
         for t in range(26):
             u=t/25;an=u*3.0;pts.append((-10.9+2.9*math.sin(an)**.8*(1-.1*abs(c-4)/4),y+c*.34,3.4+u*6.2))
-    bulbs(pts,.075,(1,.52,.08),22,'gc');m.tube([(-11.2+2.4*math.sin(u/12*3.0)**.8,y+1.4,3.4+u/12*6.2) for u in range(13)],.3,8);m.obj(gold)
+    bulbs(pts,.075,(1,.52,.08),22,'gc',run=5);m.tube([(-11.2+2.4*math.sin(u/12*3.0)**.8,y+1.4,3.4+u/12*6.2) for u in range(13)],.3,8);m.obj(gold)
     lamp('AREA',(-7.6,y+.8,5),(1,.5,.12),70,'AB'[i%2],2,(-3,y,0))
-m=MB();m.box(-11,17,2.9,-7.4,58,3.4);m.obj(redp);bulbs([(-7.35,y,z) for y in np.arange(17,58,.33) for z in(2.98,3.3)],.05,(1,.72,.3),26,'gl')
+m=MB();m.box(-11,17,2.9,-7.4,58,3.4);m.obj(redp);bulbs([(-7.35,y,z) for y in np.arange(17,58,.33) for z in(2.98,3.3)],.05,(1,.72,.3),26,'gl',run=6)
 # BAR, on the near left
 Y3=13.5;a=sign(-7.9,Y3,4.7,10.4,1.9,1.9,pbr('dred',(.03,.004,.004),.5,tex=1,scale=3))
 for s in(.08,.22):m=MB();m.tube([(p[0]+(s if p[0]<-7.9 else -s),Y3-.05,p[2]+(s if p[2]<7.5 else -s)) for p in a],.035,8,True);m.obj(emis('red2',(1,.04,.02),13,'D',False))
