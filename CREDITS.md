@@ -8,5 +8,6 @@ This is not official World of Darkness material. It is a free, non-commercial fa
 - **Vector symbols**: WoD5e Dark Pack Logo and Icon Collection, gathered by nerdbert.
 - **Thin-blood, Caitiff and Hecata bloodline symbols**: WoD Logos and Symbols, Paradox Interactive.
 - **Ally border and blood ring**: drawn for this project, after the style of the rulebook corner in that collection.
+- **Vegas scenes** (`art/scenes/vegas_*`): drawn in code for this project. Sign lettering in Bungee and Pacifico, SIL Open Font License.
 - **Fonts**: Castoro Titling and Alegreya, SIL Open Font License, from Google Fonts.
 - **3D**: three.js, MIT License.

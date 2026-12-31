@@ -74,3 +74,10 @@ Values for `look` in VTMScene and VTMTitle. Pick the closest, by mood as much as
 | waterfront | City lights on water | smoke |
 | seawall | Sea wall with street lamps | rain |
 | creek | Overgrown creek at the edge of the city | smoke |
+| vegas_fremont | Fremont Street at night: neon hotel, slots and bar signs, a crowd, wet pavement | the picture itself |
+| vegas_bulbs | Marquee bulbs up close, gold on black, chasing | the picture itself |
+| vegas_underpass | Driving through an underpass, cold lights going by, a car ahead | the picture itself |
+| vegas_motel | An old teal neon hotel sign, vacancy lit, one letter flickering | the picture itself |
+| vegas_desert | Desert road toward the city lights, Joshua trees, a beam in the sky | the picture itself |
+| vegas_fountains | Dancing fountains in front of a grand lit hotel, across the water | the picture itself |
+| vegas_floor | Casino floor: rows of lit slot machines, red carpet, chandelier | the picture itself |
