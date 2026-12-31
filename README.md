@@ -16,6 +16,6 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 **Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone.
 
-**Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: waves.`; picking a clan sends `[Clan] Name: Lasombra.`
+**Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: woman_waves (what she looks like).`; keep the first word for `pic`; picking a clan sends `[Clan] Name: Lasombra.`
 
 Tests: serve the folder and open test.html.

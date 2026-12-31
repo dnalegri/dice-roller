@@ -38,7 +38,7 @@ var got='';window.sendPrompt=function(t){got=t;};
 VTMCards({you:mix({name:'A',clan:'Ventrue',attrs:{Strength:2}}),cast:[{name:'G',clan:'Toreador',tie:'t'}]},document.getElementById('s4'));
 ok($q('s4','.sec').getAttribute('aria-expanded')==='false'&&$q('s4','.pan').hidden,'your sections start closed');$q('s4','.sec').click();ok(!$q('s4','.pan').hidden,'a tap opens a section');
 $q('s4','[data-i="1"]').click();ok($q('s4','.sec').getAttribute('aria-expanded')==='true','what you know of others starts open');
-$q('s4','[data-a=face]').click();$q('s4','[data-v=waves]').click();$q('s4','[data-a=use]').click();ok(got==='[Portrait] G: waves.'&&/faces\/waves/.test($q('s4','.ca').innerHTML),'choosing a portrait shows it and tells the Storyteller');
+$q('s4','[data-a=face]').click();$q('s4','[data-v=woman_waves]').click();$q('s4','[data-a=use]').click();ok(/^\[Portrait\] G: woman_waves \(/.test(got)&&/wide\/woman_waves/.test($q('s4','.ca').innerHTML),'choosing a portrait shows it and tells the Storyteller');
 // a status strip, then a roller on the same page (shared ids)
 var st={scene:'Test',hunger:2,wpMax:5,wpSup:0,wpAgg:0,hpMax:7,hpSup:0,hpAgg:0,humanity:7,stains:0};
 try{VTMStatus(st,document.getElementById('s1'));ok(true,'status strip renders without change');}catch(e){ok(false,'status strip renders without change: '+e.message);}
