@@ -33,6 +33,7 @@ VTMStatus(mix({hunger:2,hungerFrom:1,change:{trait:'hunger',note:'x'}}),document
 VTMStatus(mix({hunger:4,hungerFrom:3,change:{trait:'hunger',note:'x'}}),document.getElementById('s2'));ok(!!$q('s2','.full .ch')&&!!$q('s2','.note'),'Hunger 4 opens the full status');
 VTMStatus(mix({hpAgg:1,change:{trait:'hp',note:'x'}}),document.getElementById('s2'));ok(!!$q('s2','.full'),'aggravated damage opens the full status');
 VTMEntrance([{look:'<b>x</b>'}],document.getElementById('s3'));ok($q('s3','.cz').textContent==='Someone'&&/place the clan/.test($q('s3','.tt').textContent)&&!$q('s3','b'),'a stranger is Someone, and text is escaped');
+ok(/^Unknown/.test($q('s3','.orb').getAttribute('aria-label')),'a stranger gets the broken ring');
 VTMScene({look:'nowhere',title:'T',status:base},document.getElementById('s3'));ok(!!$q('s3','.sc .orb')&&!!$q('s3','.pic img'),'an unknown look still makes a scene card');
 var got='';window.sendPrompt=function(t){got=t;};
 VTMCards({you:mix({name:'A',clan:'Ventrue',attrs:{Strength:2}}),cast:[{name:'G',clan:'Toreador',tie:'t'}]},document.getElementById('s4'));
