@@ -14,9 +14,9 @@ Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnale
 
 **Pictures.** `look` on a scene or title names a painting in `art/scenes`; LOOKS.md lists all of them. `clan` gives a character that clan's symbol; `clan` also takes `camarilla`, `anarch`, `sabbat` or `inquisition`, for someone whose faction is known but not the clan. `pic` names a portrait in `art/faces` instead. `VTMArt` lists every name.
 
-**Entrances.** `tone` is how the player's character sees them right now: `ally` (the court's seal and corners), `threat` (standing in blood), `unknown` (half in the dark), or left out (a thin plain ring). It is never a hint about the truth. Someone with no name and no clan is `unknown` by itself.
+**Entrances.** `tone` is how the player's character sees them right now: `ally` (the court's seal and corners), `threat` (a ring of blood that drips), `unknown` (half in the dark), or left out (a thin plain ring). It is never a hint about the truth. Someone with no name and no clan is `unknown` by itself.
 
-**Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone.
+**Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone. At Hunger 5 the blood spills across the card.
 
 **Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: woman_waves (what she looks like).`; keep the first word for `pic`; picking a clan sends `[Clan] Name: Lasombra.`
 
