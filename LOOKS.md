@@ -74,7 +74,7 @@ Values for `look` in VTMScene and VTMTitle. Pick the closest, by mood as much as
 | waterfront | City lights on water | smoke |
 | seawall | Sea wall with street lamps | rain |
 | creek | Overgrown creek at the edge of the city | smoke |
-| vegas_strip | The Strip on a clear night, from the median: tall lit signs, towers with colored rooflines, headlights one way and tail lights the other | lights glowing |
+| vegas_strip | The Strip on a clear night, seen from a footbridge: traffic both ways, lit palms down the middle, a grand curved hotel, bright signs in the distance | lights glowing |
 | vegas_strip_rain | The Strip in the rain: towers lost in fog, a lit marquee, a street lamp, people with umbrellas, red traffic lights | lights glowing, rain |
 | vegas_fremont | Fremont Street at night: neon hotel, bar and loose slots signs, a gold marquee, cars, wet road | lights glowing |
 | vegas_bulbs | Marquee bulbs up close, gold on black | lights glowing |
