@@ -4,7 +4,8 @@ Portions of the materials are the copyrights and trademarks of Paradox Interacti
 This is not official World of Darkness material. It is a free, non-commercial fan project under the Dark Pack agreement.
 
 - **Paintings, portraits, clan and Discipline symbols, clan names, Dark Pack logo** (`art/`): World of Darkness Community Assets, Paradox Interactive. Cropped, toned and resized.
-- **Vector symbols, including the dice**: WoD5e Dark Pack Logo and Icon Collection, gathered by nerdbert.
+- **Dice symbols**: World of Darkness Community Assets, Paradox Interactive, traced to vectors.
+- **Vector symbols**: WoD5e Dark Pack Logo and Icon Collection, gathered by nerdbert.
 - **Thin-blood, Caitiff and Hecata bloodline symbols**: WoD Logos and Symbols, Paradox Interactive.
 - **Fonts**: Castoro Titling and Alegreya, SIL Open Font License, from Google Fonts.
 - **3D**: three.js, MIT License.
