@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cards</title>
+<body style="margin:0;background:#1b1a1b;padding:8px"><div id="vtm"></div><script src="cards.js"></script><script>
+/* cards-test.html#scene, #title, #small, #full, #hurt, #entrance, #cards, #create. Sample numbers only. */
+window.sent=[];window.sendPrompt=function(m){sent.push(m);};
+var ST={name:'Anika Fontaine',clan:'Ventrue',scene:'The Bellagio, 9:40 PM',hunger:3,wpMax:5,wpSup:1,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:6,stains:1,masq:{sup:1,agg:0},heat:1};
+var X=function(o){return Object.assign({},ST,o);};
+var ME=X({title:'Seneschal of Las Vegas',attrs:{Strength:2,Charisma:4,Intelligence:2,Dexterity:2,Manipulation:3,Wits:2,Stamina:2,Composure:3,Resolve:3},skills:{Leadership:[3,'Court'],Persuasion:3,Firearms:2,Finance:[2,'Casinos'],Streetwise:1},disc:[{n:'Dominate',d:2,p:['Compel','Mesmerize']},{n:'Presence',d:3,p:['Awe','Lingering Kiss','Entrancement']}],adv:[['Status',2,'Seneschal'],['Resources',4]],more:[['Ambition','Sample text.']]});
+var R={
+ scene:function(l){VTMScene({look:l||'mansion',title:'Court is late again',place:'Rancho Circle',time:'9:26 PM',mood:'The candles have been lit twice. Nobody will say why.',status:ST});},
+ title:function(l){VTMTitle({title:'The Court',caption:'of Las Vegas',look:l||'city',tagline:'Every debt is paid in blood, eventually.',continue:{label:'The Bellagio'},chronicles:[{name:'The Court of Las Vegas',detail:'Saved December 29'}],links:[{label:'Journal',url:'https://example.com'},{label:'Rules',url:'https://example.com'}]});},
+ small:function(){VTMStatus(X({hungerFrom:2,change:{trait:'hunger',note:'The Blood answered, and wanted paying.'}}));},
+ full:function(){VTMStatus(ST);},
+ hurt:function(){VTMStatus(X({hunger:4,hungerFrom:3,hpSup:2,hpAgg:1,change:{trait:'hunger',note:'Two superficial, one aggravated. The Beast is awake.'}}));},
+ entrance:function(){VTMEntrance([{name:'Gary Golden',clan:'Nosferatu',title:'Nosferatu Primogen',look:'Pinstripes, a fedora, and a sword cane he leans on more for show than need.'},{name:'Sample Toreador',clan:'Toreador',pic:'waves',look:'Green silk, and a glance that has already picked you out.'},{look:'Standing where the light stops.'}]);},
+ cards:function(){VTMCards({you:ME,cast:[{name:'Gabrielle Delacourt',title:'Prince of Las Vegas',clan:'Ventrue',tie:'Your Sire, and she is waiting for an answer.',know:'Ivory suits. Vanilla and lavender. Her father\u2019s silver cigarette case.'},{name:'Gary Golden',title:'Nosferatu Primogen',clan:'Nosferatu',tie:'Sample text.'}]});},
+ create:function(){VTMCards({create:true,you:X({name:'New Kindred',clan:'Toreador',hunger:1,title:'',attrs:ME.attrs,skills:ME.skills,disc:[{n:'Auspex',d:2,p:['Heightened Senses','Premonition']}]})});}};
+var h=location.hash.slice(1).split('/');(R[h[0]]||R.scene)(h[1]);
+</script>

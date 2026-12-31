@@ -1,20 +1,21 @@
 # dice-roller
-Animated dice roller, status strip and scene widgets for a Vampire: The Masquerade V5 chronicle. Load from jsDelivr:
+Dice, scene cards, status, entrances and character cards for a Vampire: The Masquerade V5 chronicle. Unofficial fan work under the Dark Pack agreement; see CREDITS.md.
 
-https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/roller.js defines VTMCheck(CHECK, STATE, mount)
+Load a file from jsDelivr, at a fixed commit: `https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@COMMIT/cards.js`. Every function draws into `mount`, or the element with id `vtm`.
 
-https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/status.js defines VTMStatus(STATUS, mount)
+| File | Functions |
+| --- | --- |
+| cards.js | `VTMTitle(menu)`, `VTMScene(scene)`, `VTMStatus(status)`, `VTMEntrance(people)`, `VTMCards({you, cast, create})` |
+| roller.js | `VTMCheck(CHECK, STATE)`: 3D dice with three.js, or drawn on a plain canvas if that can't load |
+| beast.js | `VTMBeast(DATA, STATE)`: a scene whose words turn into the Beast's, with the frenzy test. Loads roller.js itself |
+| scenes.js | `VTMDoc(doc)`, `VTMMail(mail)`, `VTMDaysleep(day)` |
 
-https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/scenes.js defines VTMScene, VTMEntrance, VTMDoc, VTMTitle, VTMMail and VTMDaysleep
+`cards-test.html` shows every card with sample data (`#scene/bar`, `#title`, `#small`, `#full`, `#hurt`, `#entrance`, `#cards`, `#create`) and is the easiest place to see the fields.
 
-https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/beast.js defines VTMBeast(DATA, STATE, mount): a scene whose own words turn into the Beast's, with the frenzy test built in. It loads roller.js itself, from the same version
+**Pictures.** `look` on a scene or title names a painting in `art/scenes`; LOOKS.md lists all of them. `clan` gives a character that clan's symbol; `pic` names a portrait in `art/faces` instead. `VTMArt` lists every name.
 
-https://cdn.jsdelivr.net/gh/dnalegri/dice-roller@main/ambience.js defines VTMAmbience (scenes.js loads it on demand)
+**Status.** With no `change` it shows everything. With a `change` it shows one line, unless Hunger reaches 4, there is aggravated damage, or half the Health is gone.
 
-Each function renders into `mount`, or the element with id vtm.
+**Characters.** `you` gets the full sheet, sections closed unless `create` is set. `cast` shows only `tie`, `know` and `seen`: what the player's character knows. Picking a portrait sends `[Portrait] Name: waves.`; picking a clan sends `[Clan] Name: Lasombra.`
 
-VTMCheck rolls 3D dice with three.js, which it loads from jsDelivr. If that fails, the same card rolls with dice drawn on a plain canvas.
-
-Scene music: pass `ambience` to VTMScene or VTMTitle as one of casino, haven, velvet, desert, sewers or elysium (lounge still works and plays haven). Each name plays a shuffled rotation of the tracks in `audio/`; the routing table is at the top of ambience.js. Tracks were generated with ElevenLabs Music on a paid plan.
-
-Tests: serve the repo over HTTP with range requests (jsDelivr has them) and open test.html. The music checks need a click on "Run music test".
+Tests: serve the folder and open test.html.

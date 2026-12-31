@@ -1,18 +1,9 @@
 /* VTM chronicle presentation widgets.
-   VTMScene(scene, mount)      scene title card, with the status strip inside when status.js is loaded
-   VTMEntrance(people, mount)  character entrance name plates
    VTMDoc(doc, mount)          in-world documents: text, letter, memo, dossier, news, summons
-   VTMTitle(menu, mount)       title screen: continue, new, load, settings
    VTMMail(mail, mount)        desktop email client: inbox, reading pane, reply and compose
    VTMDaysleep(day, mount)     end-of-session dream cards for spending experience
    Every function renders into `mount`, or the element with id "vtm". All text is escaped. */
 (function(){
-var BASE=((document.currentScript&&document.currentScript.src)||'').replace(/scenes\.js.*$/,'');
-/* Music names and button labels. Must match the routing table in ambience.js. */
-var AMB={casino:'Casino floor',haven:'The haven',velvet:'The Velvet Room',lounge:'The haven',desert:'Desert night',sewers:'The sewers',elysium:'Elysium'};
-/* Same as kit() in ambience.js. Built inside the tap so Safari lets the music play, even when ambience.js is still loading. */
-function unlockAudio(){if(window.VTMAudioKit)return;try{var C=window.AudioContext||window.webkitAudioContext,k={ctx:new C(),els:[new Audio(),new Audio()]};k.els.forEach(function(el){el.crossOrigin='anonymous';el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';el.play().catch(function(){});});window.VTMAudioKit=k;}catch(e){}}
-function loadAmb(cb){if(window.VTMAmbience){cb&&cb();return;}if(!BASE)return;var s=document.createElement('script');s.src=BASE+'ambience.js';s.onload=function(){cb&&cb();};document.head.appendChild(s);}
 var FONTS="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Playfair+Display:wght@700;900&family=Mrs+Saint+Delafield&family=La+Belle+Aurore&family=Petit+Formal+Script&family=Homemade+Apple&family=Poiret+One&family=Castoro+Titling&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap";
 var CSS=[
 "@keyframes vtm-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
@@ -20,13 +11,6 @@ var CSS=[
 "@keyframes vtm-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
 ".vtm-wrap{padding:1rem 0}",
 ".vtm-sc,.vtm-ent,.vtm-ds,.vtm-title{--ink:#ebe5da;--dim:#b3a796;--faint:#8f8476;--rule:#4a4340;--bg:#0b090a;--blood:#c9202a;--glow:#c4161c;--verdict:#ef5a5a;--pip:#f2ede4;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.45 'Alegreya',Georgia,serif}",
-".vtm-sc{container-type:inline-size;color-scheme:dark;position:relative;background:var(--bg);color:var(--ink);padding:20px 16px 12px;text-align:center;font:400 17px/1.45 'Alegreya',Georgia,serif}",
-".vtm-sc .hd{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0 12px}",
-".vtm-sc .ti{font-family:'Castoro Titling','Cinzel',serif;font-weight:400;font-size:clamp(22px,8cqw,30px);letter-spacing:.06em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;animation:vtm-up .9s ease-out .15s both}",
-".vtm-sc .wh{color:var(--dim);font-size:16px;margin-top:6px;animation:vtm-up .9s ease-out .5s both}",
-".vtm-sc .mo{font-style:italic;font-size:18px;line-height:1.45;max-width:30em;margin:16px auto 0;animation:vtm-up 1s ease-out .9s both}",
-".vtm-sc .st{margin-top:14px;text-align:left;animation:vtm-up .9s ease-out 1.4s both}.vtm-sc .st .strip{background:none;padding:14px 0 0;border-top:1px solid var(--rule)}",
-".vtm-sc .am{display:block;margin:10px auto 0;height:auto!important;min-height:44px;padding:0 8px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--dim)!important;font:500 16px 'Alegreya',Georgia,serif!important;cursor:pointer;animation:vtm-up .9s ease-out 1.2s both}.vtm-sc .am.on{color:var(--ink)!important}.vtm-sc .am:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.vtm-sc.amb{cursor:pointer}",
 ".vtm-ds{position:relative;padding:20px 16px 12px}",
 ".vtm-ds .sky{position:relative;height:54px;margin:0 auto;width:min(260px,70%);overflow:hidden}",
 ".vtm-ds .sun{position:absolute;left:50%;bottom:-40px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:1.5px solid var(--verdict);animation:vtm-sun 3s cubic-bezier(.3,.6,.3,1) .3s forwards}",
@@ -148,42 +132,6 @@ var CSS=[
 ".vtm-mail .fm input::placeholder,.vtm-mail .fm textarea::placeholder{color:#a1a1a6!important;-webkit-text-fill-color:#a1a1a6}",
 ".vtm-mail .hs,.vtm-mail .hm .a,.vtm-mail .tx{color:#1d1d1f!important}",
 ".vtm-mail .base{height:8px;margin:8px auto 0;width:40%;background:#2c2c2e;border-radius:0 0 8px 8px}",
-".vtm-title{position:relative;max-width:620px;margin:0 auto;padding:20px 16px 12px;text-align:center}",
-".vtm-title .hd{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0 14px;animation:vtm-up 1s ease-out .2s both}",
-".vtm-title .nm{font-family:'Castoro Titling','Cinzel',serif;font-weight:400;font-size:clamp(28px,9vw,44px);letter-spacing:.04em;text-transform:uppercase;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}",
-".vtm-title .cap{font-size:19px;margin-top:6px}",
-".vtm-title .sup{color:var(--dim);font-size:16px;margin-top:6px}",
-".vtm-title .tg{font-style:italic;font-size:18px;margin-top:14px;animation:vtm-up 1s ease-out .7s both}",
-".vtm-title .mn{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:20px auto 6px;max-width:340px}",
-".vtm-title .mi{display:flex!important;flex-direction:column;align-items:center;gap:0;width:100%;height:auto!important;min-height:44px;padding:0 10px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--ink)!important;font:500 17px 'Alegreya',Georgia,serif!important;cursor:pointer;animation:vtm-up .8s ease-out both}",
-".vtm-title .mn .mi:first-child{background:#8f1519!important;min-height:50px;font-size:19px!important;width:100%}",
-".vtm-title .mi .l{font-size:19px}.vtm-title .mi .d{font-weight:400;font-size:16px;color:var(--dim)}",
-".vtm-title .mi:hover .l{text-decoration:underline;text-underline-offset:4px}.vtm-title .mi:focus-visible,.vtm-title .bb:focus-visible,.vtm-title .seg button:focus-visible,.vtm-title .snd:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}",
-".vtm-title .mi.dim{opacity:.35;cursor:default}.vtm-title .mi.pick .l{color:var(--verdict)}",
-".vtm-title .pg{max-width:400px;margin:20px auto 6px;text-align:left}",
-".vtm-title .ph{font-family:'Castoro Titling','Cinzel',serif;font-size:20px;text-align:center;margin-bottom:8px}",
-".vtm-title .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding:4px 0;border-bottom:1px solid var(--rule)}",
-".vtm-title .row .k{color:var(--dim)}",
-".vtm-title .seg{display:inline-flex;flex-wrap:wrap}",
-".vtm-title .seg button{height:auto!important;min-height:44px;padding:0 10px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--ink)!important;font:500 17px 'Alegreya',Georgia,serif!important;cursor:pointer;color:var(--faint)!important}.vtm-title .seg button.on{color:var(--ink)!important;text-decoration:underline;text-underline-offset:5px}",
-".vtm-title .fld{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--dim)}",
-".vtm-title .fld small{font-size:15px;color:var(--faint)}",
-".vtm-title .fld input{font:400 17px 'Alegreya',Georgia,serif!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);background:none!important;border:0!important;border-bottom:1px solid var(--faint)!important;border-radius:0!important;padding:6px 0!important;height:auto!important;box-shadow:none!important;outline:none}",
-".vtm-title .fld input:focus{border-bottom-color:var(--ink)!important}.vtm-title .fld input::placeholder{color:var(--faint)!important;-webkit-text-fill-color:var(--faint)}",
-".vtm-title .acts{display:flex;flex-direction:column;gap:4px;margin-top:16px}",
-".vtm-title .bb{height:auto!important;min-height:44px;padding:0 10px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--ink)!important;font:500 17px 'Alegreya',Georgia,serif!important;cursor:pointer}.vtm-title .bb.p{background:#8f1519!important;min-height:50px;font-size:19px!important;width:100%;order:-1}",
-".vtm-title .ld{display:flex;flex-direction:column;gap:2px}",
-".vtm-title .ok{min-height:24px;color:var(--dim);font-size:16px;margin-top:6px}",
-".vtm-title .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin-top:10px;padding-top:6px;border-top:1px solid var(--rule)}",
-".vtm-title .lk a{display:inline-block;padding:11px 0;color:var(--dim)!important;text-decoration:none;font-size:16px}.vtm-title .lk a:hover{color:var(--ink)!important;text-decoration:underline}",
-".vtm-title .snd{display:block;margin:-12px 0 4px auto;height:auto!important;min-height:44px;padding:0 10px!important;border:0!important;border-radius:2px!important;box-shadow:none!important;background:none!important;color:var(--ink)!important;font:500 17px 'Alegreya',Georgia,serif!important;cursor:pointer;color:var(--faint)!important;font-size:15px!important}.vtm-title .snd.on{color:var(--ink)!important}",
-".vtm-ent{display:flex;align-items:center;gap:14px;padding:14px 16px;opacity:0;transform:translateX(-24px);animation:vtm-slide .8s cubic-bezier(.2,.7,.2,1) forwards}",
-".vtm-ent+.vtm-ent{border-top:1px solid var(--rule)}",
-".vtm-ent .se{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--pip);display:flex;align-items:center;justify-content:center;font-family:'Castoro Titling','Cinzel',serif;font-size:19px;color:var(--pip)}",
-".vtm-ent.threat .se{border-color:var(--verdict);color:var(--verdict)}.vtm-ent.unknown .se{border-color:var(--faint);color:var(--faint)}",
-".vtm-ent .nm{font-family:'Castoro Titling','Cinzel',serif;font-size:20px;letter-spacing:.04em;line-height:1.2;overflow-wrap:anywhere}",
-".vtm-ent .tt{font-size:16px;color:var(--dim);margin-top:2px}",
-".vtm-ent .lk{font-style:italic;font-size:17px;color:var(--dim);margin-top:4px;line-height:1.4}",
 ".vtm-phone{max-width:340px;margin:0 auto;background:#0f0f10;border-radius:28px;padding:14px 12px 16px;border:1px solid #2a2a2c}",
 ".vtm-phone .hd{text-align:center;padding:4px 0 10px;border-bottom:1px solid #222}",
 ".vtm-phone .av{width:52px;height:52px;border-radius:50%;background:#5c5c62;color:#f2f2f4;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:22px;font-weight:500;font-family:var(--font-sans)}",
@@ -263,29 +211,6 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function paras(t){return String(t==null?'':t).split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return '<p>'+esc(x)+'</p>';}).join('');}
 function mountOf(m){return m||document.getElementById('vtm')||document.body;}
 function sr(text){return '<h2 class="vtm-sr">'+esc(text)+'</h2>';}
-
-window.VTMScene=function(sc,mount){
- setup();mount=mountOf(mount);sc=sc||{};
- var wh=[sc.place,sc.time,sc.session,sc.scene].filter(Boolean).join(' · ');
- mount.innerHTML=sr('Scene: '+(sc.title||''))+'<div class="vtm-wrap"><div class="vtm-sc"><div class="hd"><div class="ti">'+esc(sc.title)+'</div>'+(wh?'<div class="wh">'+esc(wh)+'</div>':'')+'</div>'+(sc.mood?'<p class="mo">'+esc(sc.mood)+'</p>':'')+(AMB[sc.ambience]?'<button type="button" class="am"></button>':'')+'<div class="st"><div class="vtm-st"></div></div></div></div>';
- if(sc.status&&window.VTMStatus){try{window.VTMStatus(sc.status,mount.querySelector('.vtm-st'));}catch(e){mount.querySelector('.st').style.display='none';}}
- if(AMB[sc.ambience]){var card=mount.querySelector('.vtm-sc'),btn=mount.querySelector('.am'),nm=AMB[sc.ambience],on=false,started=false;card.classList.add('amb');
-  function draw(){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?nm+' \u00b7 tap to mute':started?nm+' \u00b7 muted, tap to resume':'Tap the card for ambience \u00b7 '+nm;}
-  function play(){unlockAudio();loadAmb(function(){if(window.VTMAmbience&&VTMAmbience.play(sc.ambience)){on=true;started=true;draw();}});}
-  function mute(){if(window.VTMAmbience)VTMAmbience.stop();on=false;draw();}
-  card.addEventListener('click',function(e){if(btn.contains(e.target)){on?mute():play();return;}if(!started)play();});
-  var tk=setInterval(function(){if(!btn.isConnected){clearInterval(tk);return;}if(on&&window.VTMAmbience&&VTMAmbience.playing()!==sc.ambience){on=false;draw();}},1500);
-  loadAmb();draw();}
-};
-
-window.VTMEntrance=function(people,mount){
- setup();mount=mountOf(mount);people=[].concat(people||[]);
- mount.innerHTML=sr('Arriving: '+people.map(function(p){return p.name;}).join(', '))+'<div class="vtm-wrap">'+people.map(function(p,i){
-  var tone=p.tone==='threat'||p.tone==='unknown'?p.tone:'';
-  var ini=p.initials||(tone==='unknown'?'?':String(p.name||'?').charAt(0));
-  return '<div class="vtm-ent '+tone+'" style="animation-delay:'+(0.1+i*0.6).toFixed(1)+'s"><div class="se">'+esc(ini)+'</div><div><div class="nm">'+esc(p.name)+'</div>'+(p.title?'<div class="tt">'+esc(p.title)+'</div>':'')+(p.look?'<div class="lk">'+esc(p.look)+'</div>':'')+'</div></div>';
- }).join('')+'</div>';
-};
 
 function textThread(d){
  var name=d.contact||'Unknown';var ini=(d.initial||name.charAt(0)).toUpperCase();
@@ -369,48 +294,6 @@ function sysLog(d){
  html+='<div class="ln" style="animation-delay:'+(0.3+n*0.45).toFixed(2)+'s"><span class="ts">&gt;</span><span class="cur" style="opacity:1"></span></div></div>'+(d.footer?'<div class="ft">'+esc(d.footer)+'</div>':'')+'</div>';
  return html;
 }
-window.VTMTitle=function(o,mount){
- setup();mount=mountOf(mount);o=o||{};var post=window.sendPrompt||function(){},chosen=false;
- var S={dice:true,length:'medium',sound:true,lines:'',veils:''};var st=o.settings||{};for(var k in st)S[k]=st[k];
- var cont=o.continue,chs=o.chronicles||[];
- var menu=[];if(cont)menu.push(['continue','Continue chronicle',cont.label||cont.detail||'']);menu.push(['new','New chronicle','']);if(chs.length)menu.push(['load','Load chronicle',chs.length+' saved']);menu.push(['settings','Settings','']);
- var amb=o.ambience&&AMB[o.ambience];
- mount.innerHTML=sr((o.title||'Chronicle')+': title screen')+'<div class="vtm-wrap"><div class="vtm-title">'+(amb?'<button type="button" class="snd"></button>':'')+'<div class="hd"><div class="nm">'+esc(o.caption?o.title:(o.title||''))+'</div>'+(o.caption?'<div class="cap">'+esc(o.caption)+'</div>':'')+'<div class="sup">'+esc(o.subtitle||'A Vampire: The Masquerade chronicle')+'</div></div>'+(o.tagline?'<div class="tg">'+esc(o.tagline)+'</div>':'')+'<div class="body"></div>'+((o.links||[]).length?'<div class="lk">'+o.links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>';}).join('')+'</div>':'')+'</div></div>';
- var root=mount.querySelector('.vtm-title'),body=root.querySelector('.body');
- function showMenu(note){body.innerHTML='<nav class="mn">'+menu.map(function(m,i){return '<button type="button" class="mi" data-m="'+m[0]+'" style="animation-delay:'+(1.9+i*0.18).toFixed(2)+'s"><span class="l">'+esc(m[1])+'</span>'+(m[2]?'<span class="d">'+esc(m[2])+'</span>':'')+'</button>';}).join('')+'</nav><div class="ok" role="status">'+esc(note||'')+'</div>';}
- function seg(name,opts,val){return '<span class="seg" role="group" aria-label="'+esc(name)+'">'+opts.map(function(x){return '<button type="button" data-s="'+name+'" data-v="'+x[0]+'" class="'+(String(val)===String(x[0])?'on':'')+'" aria-pressed="'+(String(val)===String(x[0]))+'">'+x[1]+'</button>';}).join('')+'</span>';}
- function showSettings(){body.innerHTML='<div class="pg"><div class="ph">Settings</div>'+
-  '<div class="row"><span class="k">Dice mode</span>'+seg('dice',[[true,'On'],[false,'Off']],S.dice)+'</div>'+
-  '<div class="row"><span class="k">Reply length</span>'+seg('length',[['short','Short'],['medium','Medium'],['long','Long']],S.length)+'</div>'+
-  '<div class="row"><span class="k">Soundscapes</span>'+seg('sound',[[true,'On'],[false,'Off']],S.sound)+'</div>'+
-  '<label class="fld">Lines<small>Never in the story.</small><input type="text" class="f-lines" value="'+esc(S.lines)+'" placeholder="None"></label>'+
-  '<label class="fld">Veils<small>Only off-screen or in summary.</small><input type="text" class="f-veils" value="'+esc(S.veils)+'" placeholder="None"></label>'+
-  '<div class="acts"><button type="button" class="bb" data-b="back">Back</button><button type="button" class="bb p" data-b="apply">Apply</button></div></div>';}
- function showLoad(){body.innerHTML='<div class="pg"><div class="ph">Load chronicle</div><div class="ld">'+chs.map(function(c,i){return '<button type="button" class="mi" data-c="'+i+'" style="animation-delay:'+(i*0.12).toFixed(2)+'s"><span class="l">'+esc(c.name)+'</span>'+(c.detail?'<span class="d">'+esc(c.detail)+'</span>':'')+'</button>';}).join('')+'</div><div class="acts"><button type="button" class="bb" data-b="back">Back</button></div></div>';}
- function lock(btn){chosen=true;[].forEach.call(root.querySelectorAll('.mi'),function(b){b.classList.add(b===btn?'pick':'dim');b.style.opacity=b===btn?'1':'';});}
- root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.classList.contains('snd'))return;
-  if(chosen&&!b.classList.contains('snd'))return;
-  var m=b.getAttribute('data-m'),c=b.getAttribute('data-c'),s=b.getAttribute('data-s'),bb=b.getAttribute('data-b');
-  if(m==='continue'){lock(b);post('[Menu] Continue chronicle: '+((o.title||'')+(o.caption?' '+o.caption:''))+(cont&&cont.label?' ('+cont.label+')':'')+'.');}
-  else if(m==='new'){lock(b);post('[Menu] New chronicle.');}
-  else if(m==='load')showLoad();
-  else if(m==='settings')showSettings();
-  else if(c!=null){lock(b);post('[Menu] Load chronicle: '+chs[+c].name+'.');}
-  else if(s){var v=b.getAttribute('data-v');S[s]=v==='true'?true:v==='false'?false:v;[].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});}
-  else if(bb==='back')showMenu();
-  else if(bb==='apply'){S.lines=root.querySelector('.f-lines').value.trim();S.veils=root.querySelector('.f-veils').value.trim();
-   post('[Menu] Settings: dice mode '+(S.dice?'on':'off')+'; replies '+S.length+'; soundscapes '+(S.sound?'on':'off')+'; lines: '+(S.lines||'none')+'; veils: '+(S.veils||'none')+'.');showMenu('Settings sent to the Storyteller.');}
- });
- if(amb){var sb=root.querySelector('.snd'),on=false,started=false;
-  var draw=function(){sb.classList.toggle('on',on);sb.innerHTML=(on?'Music on':started?'Music off':'Tap for music');};
-  var play=function(){unlockAudio();loadAmb(function(){if(window.VTMAmbience&&VTMAmbience.play(o.ambience)){on=true;started=true;draw();}});};
-  sb.addEventListener('click',function(e){e.stopPropagation();if(on){VTMAmbience.stop();on=false;draw();}else play();});
-  var tk=setInterval(function(){if(!sb.isConnected){clearInterval(tk);return;}if(on&&window.VTMAmbience&&VTMAmbience.playing()!==o.ambience){on=false;draw();}},1500);
-  loadAmb();draw();}
- showMenu();
-};
-
 window.VTMMail=function(m,mount){
  setup();mount=mountOf(mount);m=m||{};var ems=(m.emails||[]).slice(),cur=-1,mode='',read={},closed=false,post=window.sendPrompt||function(){};
  var who=m.owner||'Anika';

@@ -4,7 +4,7 @@
 <pre id="out"></pre>
 <div id="s1"></div><div id="r1"></div><div id="r2"></div><div id="r3"></div>
 <script src="roller.js"></script>
-<script src="status.js"></script>
+<script src="cards.js"></script>
 <script>
 /* A saved roll from an earlier run would come back instead of a fresh card. */
 try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('vtm-check:')===0)localStorage.removeItem(k);});}catch(e){}
@@ -23,23 +23,30 @@ ok(E({type:'skill',diff:3},D([6,2,[7]])).res==='fail','2 successes vs diff 3 fai
 ok(E({type:'rouse'},D([5])).res==='fail'&&E({type:'rouse'},D([6])).res==='win','rouse passes on 6+');
 ok(E({type:'remorse'},D([2,9])).res==='win','remorse passes on any 6+');
 
-// Masquerade track and city heat (optional fields)
-document.body.insertAdjacentHTML('beforeend','<div id="s2"></div><div id="s3"></div>');
-VTMStatus({scene:'T',hunger:1,wpMax:5,wpSup:0,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:6,stains:0,dice:true,masq:{sup:1,agg:1},heat:2,change:{trait:'masq',note:'x'}},document.getElementById('s2'));
-var s2=document.getElementById('s2');
-ok(s2.querySelectorAll('#masq .bx').length===5&&s2.querySelectorAll('#masq .bx.agg').length===1&&s2.querySelectorAll('#masq .bx.sup').length===1,'masquerade track shows 1 superficial and 1 aggravated');
-ok(s2.querySelectorAll('.heat .bx.on').length===2&&s2.querySelector('.hw').textContent==='Suspicious','city heat 2 reads Suspicious');
-ok(s2.querySelector('#st-masq').classList.contains('changed'),'masquerade change glows');
-VTMStatus({scene:'T',hunger:1,wpMax:5,wpSup:0,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:6,stains:0,dice:true,masq:{sup:0,agg:5}},document.getElementById('s3'));
-var mq=document.getElementById('s3').querySelector('.mq');ok(mq.textContent==='Burned'&&!mq.closest('[role=img]'),'full aggravated track reads Burned, aloud too');
-// status strip with no change field, then a roller on the same page (shared ids)
-var st={scene:'Test',hunger:2,wpMax:5,wpSup:0,wpAgg:0,hpMax:7,hpSup:0,hpAgg:0,humanity:7,stains:0,dice:true};
+// the cards
+document.body.insertAdjacentHTML('beforeend','<div id="s2"></div><div id="s3"></div><div id="s4"></div>');
+var $q=function(id,q){return document.getElementById(id).querySelector(q);},base={scene:'T',hunger:1,wpMax:5,wpSup:0,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:6,stains:0,masq:{sup:1,agg:1},heat:2},mix=function(o){return Object.assign({},base,o);};
+VTMStatus(base,document.getElementById('s2'));
+ok(!!$q('s2','.full')&&/Masquerade: 5 boxes, 1 superficial, 1 aggravated/.test(document.getElementById('s2').innerHTML)&&/heat, suspicious/.test($q('s2','.full').textContent),'the full status shows Masquerade and heat');
+VTMStatus(mix({masq:{sup:0,agg:5}}),document.getElementById('s2'));ok(/Masquerade, burned/.test($q('s2','.full').textContent),'a full aggravated track reads burned');
+VTMStatus(mix({hunger:2,hungerFrom:1,change:{trait:'hunger',note:'x'}}),document.getElementById('s2'));ok(!$q('s2','.full')&&!!$q('s2','.sm'),'an ordinary change is one small line');
+VTMStatus(mix({hunger:4,hungerFrom:3,change:{trait:'hunger',note:'x'}}),document.getElementById('s2'));ok(!!$q('s2','.full .ch')&&!!$q('s2','.note'),'Hunger 4 opens the full status');
+VTMStatus(mix({hpAgg:1,change:{trait:'hp',note:'x'}}),document.getElementById('s2'));ok(!!$q('s2','.full'),'aggravated damage opens the full status');
+VTMEntrance([{look:'<b>x</b>'}],document.getElementById('s3'));ok($q('s3','.cz').textContent==='Someone'&&/place the clan/.test($q('s3','.tt').textContent)&&!$q('s3','b'),'a stranger is Someone, and text is escaped');
+VTMScene({look:'nowhere',title:'T',status:base},document.getElementById('s3'));ok(!!$q('s3','.sc .orb')&&!!$q('s3','.pic img'),'an unknown look still makes a scene card');
+var got='';window.sendPrompt=function(t){got=t;};
+VTMCards({you:mix({name:'A',clan:'Ventrue',attrs:{Strength:2}}),cast:[{name:'G',clan:'Toreador',tie:'t'}]},document.getElementById('s4'));
+ok($q('s4','.sec').getAttribute('aria-expanded')==='false'&&$q('s4','.pan').hidden,'your sections start closed');$q('s4','.sec').click();ok(!$q('s4','.pan').hidden,'a tap opens a section');
+$q('s4','[data-i="1"]').click();ok($q('s4','.sec').getAttribute('aria-expanded')==='true','what you know of others starts open');
+$q('s4','[data-a=face]').click();$q('s4','[data-v=waves]').click();$q('s4','[data-a=use]').click();ok(got==='[Portrait] G: waves.'&&/faces\/waves/.test($q('s4','.ca').innerHTML),'choosing a portrait shows it and tells the Storyteller');
+// a status strip, then a roller on the same page (shared ids)
+var st={scene:'Test',hunger:2,wpMax:5,wpSup:0,wpAgg:0,hpMax:7,hpSup:0,hpAgg:0,humanity:7,stains:0};
 try{VTMStatus(st,document.getElementById('s1'));ok(true,'status strip renders without change');}catch(e){ok(false,'status strip renders without change: '+e.message);}
 var S={hunger:3,wpMax:5,wpDamage:0,humanity:7,stains:0};
 VTMCheck({type:'skill',title:'T',scene:'S',diff:2,a:['Wits',3],s:['Awareness',2],spec:'<i>knives</i>'},S,document.getElementById('r1'));
 var r1=document.getElementById('r1');
 ok(r1.querySelectorAll('#meter svg').length===5,'roller draws its own Hunger meter');
-ok(document.getElementById('s1').querySelectorAll('#meter svg').length===5,'status strip meter untouched');
+ok(document.getElementById('s1').querySelectorAll('.orb').length===1,'the status strip is untouched');
 ok(r1.querySelector('#chips').textContent.indexOf('<i>knives</i>')>=0,'specialty text is escaped');
 r1.querySelector('#rollBtn').click();
 ok(r1.querySelectorAll('.dw.h').length===3,'skill roll uses Hunger dice');
@@ -62,56 +69,4 @@ setTimeout(function(){var b=document.getElementById('r3').querySelector('#ban');
  VTMCheck({type:'rouse',title:'R',scene:'S'},{hunger:5,wpMax:5,wpDamage:0,humanity:7,stains:0},r4);r4.querySelector('#rollBtn').click();
  ok(r4.querySelector('#ban').textContent===r3.querySelector('#ban').textContent&&r4.querySelectorAll('.dw').length===1&&/already rolled/.test(r4.querySelector('#err').textContent),'a rebuilt card shows its finished roll and refuses another');
  r4.querySelector('#sendBtn').click();ok(/Dice: 1 \| Result: Hunger frenzy/.test(sent),'a rebuilt card can still send its result');done();},3000);
-</script>
-
-<h3>Music</h3>
-<p>The music checks play sound, so they need a click: <button id="musicBtn">Run music test</button></p>
-<pre id="music"></pre>
-<div id="sc" hidden></div>
-<script src="scenes.js"></script>
-<script src="ambience.js"></script>
-<script>
-(function(){
-var mfails=0,mlines=[],made=[],RealAudio=window.Audio;
-window.Audio=function(){var a=new RealAudio();made.push(a);return a;};
-function mok(cond,name){mlines.push((cond?'PASS ':'FAIL ')+name);if(!cond)mfails++;}
-function show(){document.getElementById('music').textContent=mlines.join('\n');}
-var wait=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
-var SCENES=['casino','haven','velvet','desert','sewers','elysium'];
-
-// every scene name gets a music button, and every track file is there
-mok(['casino','haven','velvet','lounge','desert','sewers','elysium'].every(function(n){return VTMAmbience.names.indexOf(n)>=0;}),'ambience.js knows every scene name, including the lounge alias');
-mok(VTMAmbience.names.every(function(n){VTMScene({title:'t',ambience:n},document.getElementById('sc'));return !!document.querySelector('#sc .am');}),'scenes.js shows a music button for every name ambience.js routes');
-mok(VTMAmbience.play('nope')===false,'an unknown name plays nothing');
-// the dice card, status strip and scene card share v2's colours and fonts, so they cannot drift apart
-VTMScene({title:'Same look',status:{scene:'S',hunger:1,wpMax:5,wpSup:0,wpAgg:0,hpMax:6,hpSup:0,hpAgg:0,humanity:7,stains:0,dice:true}},document.getElementById('sc'));
-var w3=['VTMEntrance','VTMDaysleep','VTMTitle'].map(function(f){var m=document.createElement('div');m.hidden=true;document.body.appendChild(m);window[f](f==='VTMEntrance'?[{name:'N'}]:{},m);return m.querySelector('.vtm-ent,.vtm-ds,.vtm-title');});
-var looks=[document.querySelector('#r1 .v2'),document.querySelector('#s1 .strip'),document.querySelector('#sc .vtm-sc')].concat(w3).map(function(e){var c=getComputedStyle(e);return ['--ink','--dim','--blood'].map(function(k){return c.getPropertyValue(k).trim();}).concat(c.backgroundColor,c.fontFamily).join(' ');});
-mok(looks.every(function(l){return l===looks[0];}),'all six cards share colours and fonts'+(looks.every(function(l){return l===looks[0];})?'':': '+looks.join(' | ')));
-// old calls: no change, no masq or heat, an unknown trait, and a scene card with only a title
-try{var o=document.createElement('div');VTMStatus({scene:'S',hunger:0,wpMax:3,wpSup:0,wpAgg:0,hpMax:4,hpSup:0,hpAgg:0,humanity:7,stains:0,dice:false,change:{trait:'nope',note:'n'}},o);VTMScene({title:'T'},o);mok(true,'old-style calls still render');}catch(e){mok(false,'old-style calls still render: '+e.message);}
-Promise.all([].concat.apply([],SCENES.map(function(s){return [1,2,3].map(function(i){return fetch('audio/'+s+'-'+i+'.mp3',{method:'HEAD'}).then(function(r){return r.ok;});});})))
- .then(function(r){mok(r.length===18&&r.every(Boolean),'all 18 track files load');show();});
-
-document.getElementById('musicBtn').onclick=async function(){
- mok(VTMAmbience.play('lounge')===true&&VTMAmbience.playing()==='lounge','lounge plays (through haven)');
- await wait(4000);
- var on=made.filter(function(x){return !x.paused;}),a=on[0];
- mok(made.length===2&&on.length===1&&a.currentTime>0.5,'two players are set up and one haven track is playing');
- var row=VTMAmbience.tracks.haven.filter(function(t){return a.src.indexOf(t[0])>=0;})[0];
- mok(!!row&&a.currentTime>=row[1]&&a.currentTime<row[1]+6,'it starts where the music starts ('+(row&&row[0])+' at '+(row&&row[1])+' s)');
- var aSrc=a.src.split('#')[0];a.currentTime=a.duration-5;await wait(6000);
- var b=made.filter(function(x){return x!==a;})[0];
- mok(!b.paused&&/haven-\d\.mp3/.test(b.src)&&b.src.split('#')[0]!==aSrc,'it crossfades to a different track on the other player');
- mok(a.paused&&!a.getAttribute('src'),'the finished track is released');
- mok(made.length===2,'the rotation reuses the same two players (Safari needs this)');
- VTMAmbience.stop();await wait(2500);
- mok(!VTMAmbience.playing()&&made.every(function(x){return x.paused;}),'stop fades out and stops everything');
- VTMScene({title:'t',ambience:'velvet'},document.getElementById('sc'));
- document.querySelector('#sc .am').click();await wait(3000);
- mok(VTMAmbience.playing()==='velvet'&&made.some(function(x){return !x.paused&&/velvet-\d\.mp3/.test(x.src);}),'the scene card music button plays the Velvet Room');
- VTMAmbience.stop();await wait(2000);
- document.title=mfails?'MUSIC FAIL '+mfails:'MUSIC PASS '+mlines.length;show();
-};
-})();
 </script>
